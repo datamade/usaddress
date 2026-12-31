@@ -1,5 +1,21 @@
 import typing
 
+import probableparsing
+
+class RepeatedLabelError(probableparsing.RepeatedLabelError):
+    REPO_URL: typing.ClassVar[str]
+    DOCS_URL: typing.ClassVar[str]
+    message: str
+    original_string: str
+    parsed_string: list[tuple[str, str]]
+
+    def __init__(
+        self,
+        original_string: str,
+        parsed_string: list[tuple[str, str]],
+        repeated_label: str,
+    ) -> None: ...
+
 def parse(address_string: str) -> list[tuple[str, str]]:
     """
     Split an address string into components, and label each component.
